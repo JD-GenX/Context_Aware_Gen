@@ -22,6 +22,7 @@ from conditioning import (
     image_path,
     load_context_vlm,
     pil_to_tensor,
+    sample_key,
     teacher_inputs,
 )
 from zimage import (
@@ -82,9 +83,10 @@ class ImagePairs(Dataset):
             {**row, "image": product}, prompt + " ", self.tokenizer, self.processor,
             self.args.min_pixels, self.args.max_pixels,
         )
-        context = self.cache.load(row["id"], row.get("sku_id"))
+        sid = sample_key(row)
+        context = self.cache.load(sid, row.get("sku_id"))
         if context is None:
-            raise FileNotFoundError(f"No embeddings for {row['id']} in {self.cache.cache_dir}")
+            raise FileNotFoundError(f"No embeddings for {sid} in {self.cache.cache_dir}")
         return {
             **inputs, "context": context, "prompt": prompt,
             "product": training_image(product, self.args.image_size),

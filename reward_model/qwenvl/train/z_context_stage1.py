@@ -16,9 +16,9 @@ def new_adapter(qwen):
     ))
 
 
-def load_processor(base, context_token=None):
+def load_processor(base, context_token=None, tokenizer_path=None):
     processor = AutoProcessor.from_pretrained(base)
-    processor.tokenizer = AutoTokenizer.from_pretrained(base, use_fast=False, padding_side="right")
+    processor.tokenizer = AutoTokenizer.from_pretrained(tokenizer_path or base, use_fast=False, padding_side="right")
     if context_token:
         processor.tokenizer.add_special_tokens({"additional_special_tokens": [context_token]})
     return processor
@@ -289,20 +289,25 @@ class ContextSoftTokenQwenWrapper(nn.Module):
         self._restore(state, include_adapter=False)
 
 
-def load_reward(checkpoint, base, device, dtype, attn_implementation="flash_attention_2"):
+def load_reward(checkpoint, base, device, dtype, attn_implementation="flash_attention_2",
+                baseline_lora_path=None, context_token=None):
     checkpoint = Path(checkpoint)
     config = json.loads((checkpoint / "context_config.json").read_text(encoding="utf-8"))
-    processor = load_processor(base, config["context_token"])
+    context_token = context_token or config["context_token"]
+    tokenizer_path = checkpoint if (checkpoint / "tokenizer_config.json").is_file() else base
+    processor = load_processor(base, tokenizer_path=tokenizer_path)
     tokenizer = processor.tokenizer
+    added = tokenizer.add_special_tokens({"additional_special_tokens": [context_token]})
     qwen = Qwen3VLForConditionalGeneration.from_pretrained(
         base, dtype=dtype, attn_implementation=attn_implementation,
     )
-    if len(tokenizer) > qwen.get_input_embeddings().num_embeddings:
+    if added or len(tokenizer) > qwen.get_input_embeddings().num_embeddings:
         qwen.resize_token_embeddings(len(tokenizer))
     adapter = (checkpoint / "adapter_model.safetensors").is_file()
-    qwen = PeftModel.from_pretrained(qwen, checkpoint) if adapter else new_adapter(qwen)
+    adapter_path = checkpoint if adapter else baseline_lora_path
+    qwen = PeftModel.from_pretrained(qwen, adapter_path) if adapter_path else new_adapter(qwen)
     model = ContextSoftTokenQwenWrapper(
-        qwen, tokenizer, context_token=config["context_token"], num_soft_tokens=config["num_soft_tokens"],
+        qwen, tokenizer, context_token=context_token, num_soft_tokens=config["num_soft_tokens"],
         context_top_k=config["context_top_k"], context_max_length=config["context_max_length"],
         transformer_layers=config["transformer_layers"], transformer_heads=config["transformer_heads"],
         transformer_ffn_ratio=config["transformer_ffn_ratio"], target_decoder_layers=config["target_decoder_layers"],

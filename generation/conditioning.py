@@ -17,7 +17,7 @@ from safetensors.torch import load_file
 from transformers import AutoProcessor, AutoTokenizer, Qwen3VLForConditionalGeneration
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reward_model"))
-from qwenvl.data_v2.data_processor import build_stage1_context_source_indices, cache_path_for_id
+from qwenvl.data_v2.data_processor import build_stage1_context_source_indices, cache_path_for_id, sample_key
 from qwenvl.train.z_context_stage1 import ContextSoftTokenQwenWrapper
 
 
@@ -100,7 +100,10 @@ class ContextEmbeddingCacheReader:
 
     def load(self, sample_id, sku_id=None):
         sku = sku_id or sample_id
-        ids = [sample_id] + [f"{sku}_{i}_{j}" for j in (1, 2, 3) for i in (2, 3, 4)]
+        ids = [sample_id]
+        if str(sku) != sample_id:
+            ids.append(str(sku))
+        ids.extend(f"{sku}_{i}_{j}" for j in (1, 2, 3) for i in (2, 3, 4))
         for sid in ids:
             path = cache_path_for_id(self.cache_dir, sid)
             if path.is_file():
@@ -120,7 +123,7 @@ def build_context_inputs_for_ar(item, tokenizer, processor, args, device, cache_
         return {}, {}
     top_k = args.stage1_context_top_k
     pool = args.stage1_context_random_pool_size
-    sid = str(item["id"])
+    sid = sample_key(item)
     indices = build_stage1_context_source_indices(
         text_values=item.get("parse_des", []), top_k=top_k,
         random_sample=pool > 0, random_pool_size=pool, random_seed=args.context_seed,

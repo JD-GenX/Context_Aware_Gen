@@ -7,7 +7,7 @@ from safetensors.torch import save_file
 from tqdm import tqdm
 from transformers import Qwen3VLForConditionalGeneration
 
-from qwenvl.data_v2.data_processor import cache_path_for_id, configure_processor, read_samples
+from qwenvl.data_v2.data_processor import cache_path_for_id, configure_processor, read_samples, sample_key
 from qwenvl.train.z_context_stage1 import load_processor, pool_images, pool_text
 
 
@@ -23,7 +23,7 @@ def encode_sample(model, processor, row, root, max_context, image_batch_size):
     raw = row["parse_des"]
     descriptions = [str(text or "").strip() for text in raw[:max_context]]
     if not any(descriptions):
-        raise ValueError(f"{row['id']} needs at least one context description")
+        raise ValueError(f"{sample_key(row)} needs at least one context description")
     target = row["sku_des"]
     if isinstance(target, list):
         target = " ".join(str(text) for text in target if text is not None)
@@ -91,7 +91,7 @@ def main():
     }
     seen = set()
     for row, root in tqdm(read_samples(args.annotations, args.data_root), disable=rank != 0):
-        path = cache_path_for_id(args.cache_dir, row["id"])
+        path = cache_path_for_id(args.cache_dir, sample_key(row))
         if path in seen:
             continue
         seen.add(path)

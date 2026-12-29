@@ -28,6 +28,11 @@ def configure_processor(processor):
     image.size.update(shortest_edge=image.min_pixels, longest_edge=image.max_pixels)
 
 
+def sample_key(row):
+    value = row.get("id")
+    return str(row["sku_id"] if value is None or value == "" else value)
+
+
 def cache_path_for_id(cache_dir, sample_id):
     key = re.sub(r"[/\\\x00]", "_", str(sample_id))
     digest = hashlib.sha1(key.encode()).hexdigest()
@@ -48,12 +53,13 @@ def build_stage1_context_source_indices(
     return random.Random(seed).sample(valid, top_k)
 
 
-def load_cache(cache_dir, row, top_k):
+def load_cache(cache_dir, row, top_k, *, exact_id=False):
     sample_id = str(row["id"])
-    base = sample_id.split("_ctx_", 1)[0]
-    candidates = [sample_id, base] + [
-        f"{base}_{split}_{i}" for i in (1, 2) for split in (4, 3, 2)
-    ]
+    candidates = [sample_id]
+    if not exact_id:
+        base = sample_id.split("_ctx_", 1)[0]
+        candidates.append(base)
+        candidates.extend(f"{base}_{split}_{i}" for i in (1, 2) for split in (4, 3, 2))
     for key in candidates:
         path = cache_path_for_id(cache_dir, key)
         if path.is_file():

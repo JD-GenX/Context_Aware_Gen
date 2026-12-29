@@ -14,6 +14,7 @@ from conditioning import (
     load_and_resize_image,
     load_context_vlm,
     pil_to_tensor,
+    sample_key,
     vlm_forward_from_generated,
 )
 from zimage import encode_overlay, load_dm, run_zimage_inference
@@ -88,7 +89,7 @@ def main():
             guidance_scale=args.guidance_scale, cfg_text_scale=args.cfg_text_scale,
             cfg_image_scale=args.cfg_image_scale, device=device, dtype=dtype, seed=args.seed + idx,
         )
-        stem = sanitize_sample_id(sample["id"])
+        stem = sanitize_sample_id(sample_key(sample))
         image.save(output / f"{stem}.png")
         (output / f"{stem}.txt").write_text(prompt + "\n", encoding="utf-8")
         print(output / f"{stem}.png")

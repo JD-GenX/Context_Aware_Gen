@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="42" viewBox="0 -2 141 42">
+  <title>Model weights</title>
+  <style>@media (prefers-color-scheme: dark) { svg > rect { stroke: #46556B; } }</style>
+  <rect x=".5" y=".5" width="140" height="37" rx="9" fill="#222C3C" stroke="#222C3C"/>
+  <g transform="translate(12 9) scale(.8333)" fill="none" stroke="#78E0CE" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/>
+  </g>
+  <text x="36" y="24" fill="#FFFFFF" textLength="93" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="13.5" font-weight="700">Model weights</text>
+</svg>

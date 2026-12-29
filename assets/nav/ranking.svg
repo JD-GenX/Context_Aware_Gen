@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="31" viewBox="0 -1 116 31">
+  <title>CTR ranking</title>
+  <style>@media (prefers-color-scheme: dark) { svg > rect { fill: #161D27; stroke: #374151; } g { stroke: #A4B8D1; } text { fill: #E6EDF3; } }</style>
+  <rect x=".5" y=".5" width="115" height="28" rx="7" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <g transform="translate(9 6.5) scale(.6667)" fill="none" stroke="#455872" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 3.5h10v5a5 5 0 0 1-10 0v-5ZM7 5H3v1.5c0 3 2 5 5 5M17 5h4v1.5c0 3-2 5-5 5M12 14v4M8 21h8M9 21v-2h6v2"/>
+  </g>
+  <text x="29" y="19" fill="#242F40" textLength="77" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12" font-weight="600">CTR ranking</text>
+</svg>

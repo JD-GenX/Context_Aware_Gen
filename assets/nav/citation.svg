@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="42" viewBox="0 -2 100 42">
+  <title>Citation</title>
+  <style>@media (prefers-color-scheme: dark) { svg > rect { stroke: #46556B; } }</style>
+  <rect x=".5" y=".5" width="99" height="37" rx="9" fill="#222C3C" stroke="#222C3C"/>
+  <g transform="translate(12 9) scale(.8333)" fill="none" stroke="#FFCB7B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#FFCB7B" stroke="none" d="M2.1 13.6C2.1 8 4.7 5.1 9.6 4.1v3C7 8 6 9.3 6 11.6h4v8H2.1Zm11.7 0c0-5.6 2.6-8.5 7.5-9.5v3c-2.6.9-3.6 2.2-3.6 4.5h4v8h-7.9Z"/>
+  </g>
+  <text x="36" y="24" fill="#FFFFFF" textLength="50" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="13.5" font-weight="700">Citation</text>
+</svg>
