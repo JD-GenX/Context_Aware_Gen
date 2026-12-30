@@ -1,6 +1,6 @@
-# Context
+# The Company You Keep: Modeling Product Context for Search Advertising Image Generation
 
-**[AAAI 2027] [The Company You Keep: Modeling Product Context for Search Advertising Image Generation](https://arxiv.org/pdf/2612.44931)**
+**AAAI 2027** · [arXiv:2612.44931](https://arxiv.org/pdf/2612.44931)
 
 Context uses the products historically shown alongside a target product in search results to guide **ad image generation** and **click-through rate (CTR) ranking**.
 
